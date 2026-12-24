@@ -1,0 +1,9 @@
+<?xml version="1.0" encoding="utf-8"?>
+<resources>
+    <string name="app_name">قرآني</string>
+    <string name="bg_downloader_cancel">إلغاء</string>
+    <string name="bg_downloader_pause">إيقاف مؤقت</string>
+    <string name="bg_downloader_resume">متابعة</string>
+    <string name="bg_downloader_notification_channel_name">التنزيلات</string>
+    <string name="bg_downloader_notification_channel_description">تقدّم تنزيل التلاوات</string>
+</resources>
