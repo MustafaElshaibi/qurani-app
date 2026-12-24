@@ -151,8 +151,11 @@ void main() {
 
   testWidgets('one tap changes the language and the direction', (tester) async {
     final rig = await phone(tester);
+    await tester.runAsync(() async => rig.services.start());
     await show(tester, rig, '/');
+    expect(rig.downloader.words!.running, 'Downloading recitations');
     await tap(tester, find.byKey(const ValueKey('language')));
+    expect(rig.downloader.words!.running, isNot('Downloading recitations'));
     expect(find.text('الرئيسية'), findsOneWidget);
     expect(Directionality.of(tester.element(find.text('الرئيسية'))), TextDirection.rtl);
   });

@@ -84,7 +84,7 @@ class StandIn {
     'listening': ['track_id'],
     'verse_notes': ['verse'],
     'memorization': ['surah'],
-    'khatma': <String>[],
+    'khatmas': <String>[],
     'reading_days': ['day'],
     'user_settings': <String>[],
   };
@@ -207,7 +207,7 @@ class StandIn {
       return _json({'deleted': true});
     }
     if (path.startsWith('/audio/') || path.startsWith('/spare/')) return (status: 200, type: 'audio/mpeg', body: tone);
-    if (path.startsWith('/storage/')) return (status: 200, type: 'image/png', body: base64Decode('iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=='));
+    if (path.startsWith('/storage/')) return (status: 200, type: 'image/png', body: base64Decode('iVBORw0KGgoAAAANSUhEUgAAAAQAAAAECAIAAAAmkwkpAAAAFElEQVR4nGPkt8pggAEmBiSAmwMAIz0AuYMoE7QAAAAASUVORK5CYII='));
     final ar = q['language'] == 'ar';
     if (path.endsWith('/reciters')) return _json({'reciters': _reciters(ar)});
     if (path.endsWith('/suwar')) {

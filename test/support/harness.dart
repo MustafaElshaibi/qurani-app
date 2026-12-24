@@ -147,7 +147,8 @@ class FakeDownloader implements Downloader {
   @override
   Future<void> setWifiOnly(bool on) async => wifiOnly = on;
   @override
-  void setWords(DownloadWords words) {}
+  void setWords(DownloadWords w) => words = w;
+  DownloadWords? words;
   @override
   Future<void> askToNotify() async {}
 }
@@ -276,7 +277,7 @@ class FakeCloud implements Cloud {
   @override
   Future<void> push(String table, List<Row> rows) async {
     _check();
-    final keys = switch (table) { 'playlist_tracks' => ['playlist_id', 'track_id'], 'playlists' => ['id'], 'verse_notes' => ['verse'], 'memorization' => ['surah'], 'reading_days' => ['day'], 'khatma' || 'user_settings' => <String>[], _ => ['track_id'] };
+    final keys = switch (table) { 'playlist_tracks' => ['playlist_id', 'track_id'], 'playlists' => ['id'], 'verse_notes' => ['verse'], 'memorization' => ['surah'], 'reading_days' => ['day'], 'khatmas' || 'user_settings' => <String>[], _ => ['track_id'] };
     final list = data[table] ??= [];
     for (final r in rows) {
       list

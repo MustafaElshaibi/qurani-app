@@ -82,9 +82,23 @@ class Downloads extends ChangeNotifier {
 
   @override
   void notifyListeners() {
+    _soon?.cancel();
+    _soon = null;
+    _forget();
+    super.notifyListeners();
+  }
+
+  void _forget() {
     _ready = null;
     _readySurahs = null;
-    super.notifyListeners();
+  }
+
+  Timer? _soon;
+
+  /// Three downloads at once report many times a second; the screens need to hear it only now and then.
+  void _notifySoon() {
+    _forget();
+    _soon ??= Timer(const Duration(milliseconds: 300), notifyListeners);
   }
 
   bool isReady(Track t) => _items[t.id]?.status == DownloadStatus.done;
@@ -137,7 +151,17 @@ class Downloads extends ChangeNotifier {
       return;
     }
     await _work; // what finished while the app was closed
-    final lost = [for (final d in _items.values) if (d.active && !alive.contains(d.track.id)) d];
+    final lost = <Download>[];
+    for (final d in _items.values.toList()) {
+      if (!d.active || alive.contains(d.track.id)) continue;
+      // A file only gets its name once it is complete, so one that is there has arrived.
+      final file = _file(d.track);
+      if (_isWhole(file, d.size) && await _isSound(file)) {
+        _put(d.copyWith(status: DownloadStatus.done, progress: 1, size: file.lengthSync()));
+      } else {
+        lost.add(d);
+      }
+    }
     if (lost.isNotEmpty) await _enqueue(lost);
   }
 
@@ -167,7 +191,7 @@ class Downloads extends ChangeNotifier {
         final file = _file(d.track);
         if (_isWhole(file, d.size) && await _isSound(file)) {
           _put(d.copyWith(status: DownloadStatus.done, progress: 1, size: file.lengthSync()));
-          unawaited(content.keepFor(d.track, settings.reading).then((_) => notifyListeners()));
+          unawaited(content.keepFor(d.track, settings.reading).then((_) => _notifySoon()));
         } else {
           await _delete(file);
           await _failed(d, DownloadProblem.other);
@@ -208,10 +232,24 @@ class Downloads extends ChangeNotifier {
   void _put(Download d, {bool save = true}) {
     _items[d.track.id] = d;
     if (save) unawaited(_save());
-    notifyListeners();
+    _notifySoon();
   }
 
-  Future<void> _save() => store.write(_index, [for (final d in _items.values) d.toJson()]);
+  /// A whole reciter changes this list hundreds of times, so changes that come while it is being
+  /// written go into one more write.
+  Future<void> _save() {
+    _unsaved = true;
+    return _saving ??= () async {
+      while (_unsaved) {
+        _unsaved = false;
+        await store.write(_index, [for (final d in _items.values) d.toJson()]);
+      }
+      _saving = null;
+    }();
+  }
+
+  bool _unsaved = false;
+  Future<void>? _saving;
 
   DownloadJob _job(Track t, String url) => (id: t.id, url: url, folder: _folder, file: _name(t), title: t.name);
 
@@ -259,6 +297,7 @@ class Downloads extends ChangeNotifier {
     if (d == null || d.active || d.status == DownloadStatus.done) return;
     final wasPaused = d.status == DownloadStatus.paused || d.status == DownloadStatus.failed;
     _put(d.copyWith(status: DownloadStatus.waiting));
+    notifyListeners(); // the button answers at once
     if (wasPaused && await downloader.resume(t.id)) return;
     _put(d.copyWith(status: DownloadStatus.waiting, progress: 0, fromSpare: false));
     await _enqueue([d]);
@@ -316,6 +355,7 @@ class Downloads extends ChangeNotifier {
 
   @override
   void dispose() {
+    _soon?.cancel();
     _events?.cancel();
     settings.removeListener(_onSettings);
     super.dispose();

@@ -107,6 +107,26 @@ void main() {
     expect(later.services.downloads.isReady(a), false);
   });
 
+  test('a recording that arrived just as the app was closed is not fetched twice', () async {
+    final rig = await open(), d = rig.services.downloads, t = rig.track(102, 112);
+    await d.add([t]);
+    await rig.services.store.settled();
+    rig.fileOf(t).writeAsBytesSync(rig.stand.tone);
+    final later = rig.restarted();
+    await later.services.downloads.start();
+    expect([later.services.downloads.isReady(t), later.downloader.jobs.isEmpty], [true, true]);
+  });
+
+  test('a whole reciter at once ends with every surah in the list', () async {
+    final rig = await open(), d = rig.services.downloads;
+    rig.downloader.auto = true;
+    await d.add([for (var s = 1; s <= 114; s++) rig.track(102, s)]);
+    await settle(150);
+    expect(d.ready.length, 114);
+    await rig.services.store.settled();
+    expect(rig.restarted(online: false).services.downloads.ready.length, 114);
+  });
+
   test('pausing keeps the place, or starts afresh where the server can not go on', () async {
     final rig = await open(), d = rig.services.downloads, t = rig.track(102, 112);
     await d.add([t]);

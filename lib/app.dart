@@ -59,6 +59,8 @@ class Services {
 
   /// What needs a connection or takes a moment. The screens are already there.
   void start() {
+    _lang = settings.lang;
+    _keep = settings.keepText;
     account.start();
     network.addListener(_onNetwork);
     settings.addListener(_onSettings);
@@ -81,8 +83,8 @@ class Services {
     if (network.online) unawaited(_fetch());
   }
 
-  late String _lang = settings.lang;
-  late bool _keep = settings.keepText;
+  String? _lang;
+  bool? _keep;
   void _onSettings() {
     if (settings.lang != _lang) {
       _lang = settings.lang;
@@ -90,7 +92,7 @@ class Services {
     }
     if (settings.keepText != _keep) {
       _keep = settings.keepText;
-      if (_keep) unawaited(_keepText());
+      if (settings.keepText) unawaited(_keepText());
     }
   }
 
