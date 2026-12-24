@@ -137,6 +137,7 @@ ThemeData buildTheme(Brightness brightness) {
       backgroundColor: i.ink,
       contentTextStyle: text.bodyMedium!.copyWith(color: i.ground),
       behavior: SnackBarBehavior.floating,
+      insetPadding: const EdgeInsets.fromLTRB(16, 0, 16, 92), // above the tabs
       shape: RoundedRectangleBorder(borderRadius: BorderRadius.circular(12)),
     ),
     inputDecorationTheme: InputDecorationTheme(

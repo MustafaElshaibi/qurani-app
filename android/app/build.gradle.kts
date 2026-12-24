@@ -20,6 +20,8 @@ android {
         targetSdk = flutter.targetSdkVersion
         versionCode = flutter.versionCode
         versionName = flutter.versionName
+        // Only for trying the app with the stand-in server: --android-project-arg=cleartext=true
+        manifestPlaceholders["cleartext"] = project.findProperty("cleartext")?.toString() ?: "false"
     }
 
     buildTypes {

@@ -95,6 +95,8 @@ class MediaControls extends BaseAudioHandler with SeekHandler {
   void Function()? onPlay, onPause, onNext, onPrevious, onStop;
   void Function(Duration)? onSeek;
 
+  NowPlaying? _now;
+
   static Future<MediaControls> start(String channelName) => AudioService.init(
     builder: MediaControls.new,
     config: AudioServiceConfig(
@@ -106,12 +108,15 @@ class MediaControls extends BaseAudioHandler with SeekHandler {
   );
 
   void show(NowPlaying? now, {required bool playing, required bool loading, required Duration position, required double speed}) {
+    // The picture is loaded again with every media item, so only a new one is passed on.
+    final isNew = now != _now;
+    _now = now;
     if (now == null) {
       mediaItem.add(null);
       playbackState.add(PlaybackState());
       return;
     }
-    mediaItem.add(MediaItem(id: now.id, title: now.title, artist: now.artist, album: 'Qurani', duration: now.length, artUri: now.picture));
+    if (isNew) mediaItem.add(MediaItem(id: now.id, title: now.title, artist: now.artist, album: 'Qurani', duration: now.length, artUri: now.picture));
     playbackState.add(
       PlaybackState(
         controls: [MediaControl.skipToPrevious, playing ? MediaControl.pause : MediaControl.play, MediaControl.skipToNext],
