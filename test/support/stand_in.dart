@@ -150,7 +150,8 @@ class StandIn {
     final q = url.queryParameters;
     if (table == 'reciter_profiles') {
       return _json([
-        {'reciter_id': 102, 'photo_path': '102.png', 'photo_focus': '50% 20%', 'photo_author': 'Example Author', 'photo_license': 'CC BY-SA 4.0', 'photo_license_url': 'https://creativecommons.org/licenses/by-sa/4.0/', 'photo_source': 'https://commons.wikimedia.org/', 'featured': 1, 'hidden': false},
+        {'reciter_id': 118, 'photo_path': '118.png', 'photo_focus': '50% 20%', 'photo_author': 'Example Author', 'photo_license': 'CC BY-SA 4.0', 'photo_license_url': 'https://creativecommons.org/licenses/by-sa/4.0/', 'photo_source': 'https://commons.wikimedia.org/', 'featured': 3, 'hidden': false},
+        {'reciter_id': 102, 'photo_path': null, 'photo_focus': null, 'photo_author': null, 'photo_license': null, 'photo_license_url': null, 'photo_source': null, 'featured': 1, 'hidden': false},
         {'reciter_id': 51, 'photo_path': null, 'photo_focus': null, 'photo_author': null, 'photo_license': null, 'photo_license_url': null, 'photo_source': null, 'featured': 2, 'hidden': false},
       ]);
     }
