@@ -28,7 +28,7 @@ class _LivePageState extends State<LivePage> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (context.select<Network, bool>((n) => n.online) && _streams == null) _load();
+    if (context.watch<Network>().online && _streams == null) _load();
   }
 
   Future<void> _load() async {
@@ -70,8 +70,9 @@ class _LivePageState extends State<LivePage> {
                 else if (s == null)
                   const Skeleton(count: 1, height: 200)
                 else ...[
-                  Row(
+                  Wrap(
                     spacing: 8,
+                    runSpacing: 8,
                     children: [
                       if (s.makkah != null) ChoicePill(label: t('makkah'), selected: _makkah, onTap: () => setState(() => _makkah = true)),
                       if (s.madinah != null) ChoicePill(label: t('madinah'), selected: !_makkah, onTap: () => setState(() => _makkah = false)),

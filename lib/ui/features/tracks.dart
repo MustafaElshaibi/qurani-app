@@ -16,15 +16,9 @@ import '../core/widgets.dart';
 
 /// Names in the language of the interface, whichever language the track was saved in.
 extension TrackNames on BuildContext {
-  String surahName(Track t) {
-    final lang = this.t.lang;
-    return select<Content, String>((c) => c.surah(lang, t.surah)?.name ?? t.name);
-  }
+  String surahName(Track t) => watch<Content>().surah(this.t.lang, t.surah)?.name ?? t.name;
 
-  String reciterName(Track t) {
-    final lang = this.t.lang;
-    return select<Content, String>((c) => c.reciter(lang, t.reciterId)?.name ?? t.reciterName);
-  }
+  String reciterName(Track t) => watch<Content>().reciter(this.t.lang, t.reciterId)?.name ?? t.reciterName;
 }
 
 /// Every surah of one recitation, in order.

@@ -29,7 +29,7 @@ const _appStrings = <String, (String, String)>{
     'Nothing downloaded yet. Tap the download arrow beside a surah to keep it on this device and play it with no internet.',
     'لا توجد تنزيلات بعد. اضغط على سهم التنزيل بجانب السورة لحفظها على جهازك وتشغيلها دون إنترنت.',
   ),
-  'downloadsSize': ('{n} surahs, {size}', '{n} سورة، {size}'),
+  'downloadsSize': ('Surahs: {n}, {size}', 'السور: {n}، {size}'),
   'underWay': ('On the way', 'قيد التنزيل'),
   'onDevice': ('On this device', 'على هذا الجهاز'),
   'waiting': ('Waiting', 'في الانتظار'),
@@ -155,7 +155,7 @@ class Words {
 
 extension WordsOf on BuildContext {
   /// The words in the chosen language; the widget is rebuilt when the language changes.
-  Words get t => Words(select<Settings, String>((s) => s.lang));
+  Words get t => Words(Localizations.localeOf(this).languageCode == 'ar' ? 'ar' : 'eng');
 
   /// The same without listening, for use in callbacks.
   Words get words => Words(read<Settings>().lang);

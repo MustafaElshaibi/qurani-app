@@ -284,8 +284,8 @@ class _AvatarState extends State<Avatar> {
 
   void _look() {
     if (widget.url != null) return;
-    final content = context.read<Content>();
-    final photo = context.select<Content, Photo?>((c) => c.photoOf(widget.id));
+    final content = context.watch<Content>();
+    final photo = content.photoOf(widget.id);
     if (photo == _photo && _file != null) return;
     _photo = photo;
     _file = photo == null ? null : content.photoFile(photo);
@@ -438,7 +438,7 @@ class ContentWidth extends StatelessWidget {
     heightFactor: 1,
     child: ConstrainedBox(
       constraints: BoxConstraints(maxWidth: width),
-      child: Padding(padding: padding, child: child),
+      child: SizedBox(width: double.infinity, child: Padding(padding: padding, child: child)),
     ),
   );
 }

@@ -92,10 +92,10 @@ ThemeData buildTheme(Brightness brightness) {
   );
   const base = TextStyle(fontFamily: Fonts.text, height: 1.45);
   final text = TextTheme(
-    displaySmall: const TextStyle(fontFamily: Fonts.display, fontWeight: FontWeight.w600, fontSize: 32, height: 1.25),
-    headlineMedium: const TextStyle(fontFamily: Fonts.display, fontWeight: FontWeight.w600, fontSize: 28, height: 1.25),
-    headlineSmall: const TextStyle(fontFamily: Fonts.display, fontWeight: FontWeight.w600, fontSize: 24, height: 1.3),
-    titleLarge: const TextStyle(fontFamily: Fonts.display, fontWeight: FontWeight.w600, fontSize: 20, height: 1.3),
+    displaySmall: const TextStyle(fontFamily: Fonts.display, fontWeight: FontWeight.w600, fontSize: 32, wordSpacing: 3.8, height: 1.25),
+    headlineMedium: const TextStyle(fontFamily: Fonts.display, fontWeight: FontWeight.w600, fontSize: 28, wordSpacing: 3.4, height: 1.25),
+    headlineSmall: const TextStyle(fontFamily: Fonts.display, fontWeight: FontWeight.w600, fontSize: 24, wordSpacing: 2.9, height: 1.3),
+    titleLarge: const TextStyle(fontFamily: Fonts.display, fontWeight: FontWeight.w600, fontSize: 20, wordSpacing: 2.4, height: 1.3),
     titleMedium: base.copyWith(fontSize: 16, fontWeight: FontWeight.w500),
     bodyLarge: base.copyWith(fontSize: 16),
     bodyMedium: base.copyWith(fontSize: 15),

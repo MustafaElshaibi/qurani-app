@@ -86,7 +86,7 @@ class ReadingView extends StatefulWidget {
 class _ReadingViewState extends State<ReadingView> {
   final _scroll = ScrollController();
   final _list = ListController();
-  late final _recited = RecitedNow(context.read<Player>())..addListener(_follow);
+  late final _recited = RecitedNow(context.read<Player>());
   final _keys = <int, GlobalKey>{}; // the numbers that close the verses, for finding a verse on a page
 
   List<Verse>? _verses;
@@ -111,6 +111,7 @@ class _ReadingViewState extends State<ReadingView> {
   void initState() {
     super.initState();
     _scroll.addListener(_onScroll);
+    _recited.addListener(_follow);
     _marked = widget.verse;
     unawaited(_load());
   }
@@ -129,7 +130,7 @@ class _ReadingViewState extends State<ReadingView> {
     _layout = settings.layout;
     _loadMeanings(settings);
     // The connection is back: ask again for what didn't come.
-    if (context.select<Network, bool>((n) => n.online)) {
+    if (context.watch<Network>().online) {
       if (_error != null) unawaited(_load());
       if (_track != null && !_timesKnown) unawaited(_loadTimes());
     }

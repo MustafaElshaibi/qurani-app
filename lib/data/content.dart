@@ -139,7 +139,9 @@ class Content extends ChangeNotifier {
   final _verses = <int, List<Verse>>{};
   final _asked = <String, Future<Object?>>{};
 
-  Future<T> _once<T>(String key, Future<T> Function() run) => (_asked[key] ??= run().whenComplete(() => _asked.remove(key))) as Future<T>;
+  Future<T> _once<T>(String key, Future<T> Function() run) => (_asked[key] ??= run().whenComplete(() {
+    _asked.remove(key); // in a block: handing back the future itself would make it wait for itself
+  })) as Future<T>;
 
   String _textName(int surah) => 'content/text/$surah.json';
   bool hasText(int surah) => store.has(_textName(surah));

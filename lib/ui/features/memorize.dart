@@ -51,7 +51,7 @@ class _MemorizeViewState extends State<MemorizeView> {
   @override
   void didChangeDependencies() {
     super.didChangeDependencies();
-    if (context.select<Network, bool>((n) => n.online)) {
+    if (context.watch<Network>().online) {
       if (_failed) _load();
       if (!_timingKnown) _loadTiming();
     }

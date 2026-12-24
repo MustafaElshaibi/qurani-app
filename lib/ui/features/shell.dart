@@ -112,7 +112,7 @@ class TabPage extends StatelessWidget {
           children: [
             Image.asset('assets/images/logo.png', width: 36, height: 36, excludeFromSemantics: true),
             const SizedBox(width: 10),
-            Flexible(child: Text(t.arabic ? 'قرآني' : 'Qurani', style: context.type.headlineSmall, maxLines: 1)),
+            Flexible(child: FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: Text(t.arabic ? 'قرآني' : 'Qurani', style: context.type.headlineSmall))),
           ],
         ),
         actions: [
