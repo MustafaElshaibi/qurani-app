@@ -2,4 +2,6 @@
 <resources>
     <color name="launch_background">#0F3A68</color>
 	<color name="ic_launcher_background">#0F3A68</color>
+    <!-- Behind the app while it turns or resizes; the same as Inks.light.ground. -->
+    <color name="ground">#F2F6F9</color>
 </resources>

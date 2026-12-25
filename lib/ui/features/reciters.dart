@@ -226,7 +226,7 @@ class _ReciterPageState extends State<ReciterPage> {
             pinned: true,
             backgroundColor: Inks.lapis,
             foregroundColor: Colors.white,
-            systemOverlayStyle: overlay(Brightness.dark),
+            systemOverlayStyle: overlay(Brightness.dark, bottom: Theme.of(context).brightness),
             leading: const BackArrow(color: Colors.white),
             title: Text(reciter.name, style: context.type.titleLarge!.copyWith(color: Colors.white)),
           ),

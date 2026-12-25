@@ -32,6 +32,7 @@ void main() {
           await show(tester, rig, e.value);
           expect(tester.takeException(), null);
           await picture(tester, '$lang-$kind/${e.key}');
+          await expectClearOfBars(tester, e.key);
         });
       }
     }

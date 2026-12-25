@@ -6,7 +6,7 @@ class AppConfig {
     this.quranpedia = const String.fromEnvironment('QURANPEDIA', defaultValue: 'https://api.quranpedia.net/v2'),
     this.supabaseUrl = const String.fromEnvironment('SUPABASE_URL', defaultValue: 'https://mhewgklfwcwrupwmeihl.supabase.co'),
     this.supabaseKey = const String.fromEnvironment('SUPABASE_PUBLISHABLE_KEY', defaultValue: 'sb_publishable_0_j8Uv-e9hxoUljnvkA8VA_LjS6xyIb'),
-    this.site = const String.fromEnvironment('SITE_URL', defaultValue: 'https://qurani-opal.vercel.app'),
+    this.site = const String.fromEnvironment('SITE_URL', defaultValue: 'https://qurani.elshaibi.com'),
   });
 
   /// Reciters, recordings and live streams.

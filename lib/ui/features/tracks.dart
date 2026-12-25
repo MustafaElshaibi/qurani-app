@@ -322,6 +322,7 @@ class _TrackMenu extends StatelessWidget {
               crossAxisAlignment: CrossAxisAlignment.start,
               children: [
                 Text(context.surahName(track), style: context.type.titleLarge),
+                const SizedBox(height: 4),
                 Text(t.join([context.reciterName(track), track.moshafName]), style: context.type.bodySmall!.copyWith(color: i.muted)),
               ],
             ),

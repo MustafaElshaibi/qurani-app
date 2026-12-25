@@ -54,7 +54,7 @@ class _SurahPageState extends State<SurahPage> {
         pinned: true,
         backgroundColor: Inks.lapis,
         foregroundColor: Colors.white,
-        systemOverlayStyle: overlay(Brightness.dark),
+        systemOverlayStyle: overlay(Brightness.dark, bottom: Theme.of(context).brightness),
         leading: const BackArrow(color: Colors.white),
         title: Text(surah.name, style: context.type.titleLarge!.copyWith(color: Colors.white)),
         actions: [

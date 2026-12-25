@@ -14,7 +14,11 @@ import '../core/theme.dart';
 import '../core/widgets.dart';
 import 'tracks.dart';
 
-String playerProblem(Words t, PlayerProblem? p) => t(switch (p) { PlayerProblem.offline => 'playOffline', PlayerProblem.missing => 'playMissing', _ => 'playError' });
+String playerProblem(Words t, PlayerProblem? p) => t(switch (p) {
+  PlayerProblem.offline => 'playOffline',
+  PlayerProblem.missing => 'playMissing',
+  _ => 'playError',
+});
 
 class PlayPause extends StatelessWidget {
   const PlayPause({super.key, this.size = 48});
@@ -29,10 +33,19 @@ class PlayPause extends StatelessWidget {
       child: Stack(
         alignment: Alignment.center,
         children: [
-          if (status == PlayerStatus.loading) Positioned.fill(child: CircularProgressIndicator(strokeWidth: 2.5, color: i.accent, value: context.calm ? 0.7 : null)),
+          if (status == PlayerStatus.loading)
+            Positioned.fill(
+              child: CircularProgressIndicator(strokeWidth: 2.5, color: i.accent, value: context.calm ? 0.7 : null),
+            ),
           Semantics(
             button: true,
-            label: context.t(status == PlayerStatus.error ? 'retry' : on ? 'pause' : 'listen'),
+            label: context.t(
+              status == PlayerStatus.error
+                  ? 'retry'
+                  : on
+                  ? 'pause'
+                  : 'listen',
+            ),
             excludeSemantics: true,
             onTap: context.read<Player>().toggle,
             child: Material(
@@ -43,7 +56,15 @@ class PlayPause extends StatelessWidget {
                 onTap: context.read<Player>().toggle,
                 child: SizedBox.square(
                   dimension: size,
-                  child: Icon(status == PlayerStatus.error ? Ph.arrowClockwise : on ? Ph.pauseFill : Ph.playFill, color: i.onAccent, size: size * 0.45),
+                  child: Icon(
+                    status == PlayerStatus.error
+                        ? Ph.arrowClockwise
+                        : on
+                        ? Ph.pauseFill
+                        : Ph.playFill,
+                    color: i.onAccent,
+                    size: size * 0.45,
+                  ),
                 ),
               ),
             ),
@@ -132,7 +153,9 @@ Future<void> openPlayer(BuildContext context) => showModalBottomSheet<void>(
   backgroundColor: context.inks.ground,
   shape: const RoundedRectangleBorder(),
   constraints: const BoxConstraints(maxWidth: double.infinity),
-  builder: (_) => const FullPlayer(),
+  // A sheet that isn't as tall as the screen has no use for the space of the status bar, so Flutter
+  // takes it out for all of them. This one reaches the top and needs it back.
+  builder: (context) => MediaQuery.fromView(view: View.of(context), child: const FullPlayer()),
 );
 
 class FullPlayer extends StatelessWidget {
@@ -175,73 +198,94 @@ class FullPlayer extends StatelessWidget {
           onTap: () => go('/reciter/${track.reciterId}'),
           child: Padding(
             padding: const EdgeInsets.symmetric(horizontal: 12, vertical: 8),
-            child: Text(context.reciterName(track), textAlign: TextAlign.center, style: context.type.bodyLarge!.copyWith(color: i.muted)),
+            child: Text(
+              context.reciterName(track),
+              textAlign: TextAlign.center,
+              style: context.type.bodyLarge!.copyWith(color: i.muted),
+            ),
           ),
         ),
         if (status == PlayerStatus.error)
-          Padding(padding: const EdgeInsets.symmetric(horizontal: 12), child: Text(playerProblem(t, problem), textAlign: TextAlign.center, style: context.type.bodyMedium!.copyWith(color: i.danger)))
+          Padding(
+            padding: const EdgeInsets.symmetric(horizontal: 12),
+            child: Text(
+              playerProblem(t, problem),
+              textAlign: TextAlign.center,
+              style: context.type.bodyMedium!.copyWith(color: i.danger),
+            ),
+          )
         else if (loop != null)
-          Text(t('repeating', {'v': loop.verse, 'a': loop.pass, 'b': loop.each, 'c': loop.round, 'd': loop.rounds}), textAlign: TextAlign.center, style: context.type.bodySmall!.copyWith(color: i.teal))
+          Text(
+            t('repeating', {'v': loop.verse, 'a': loop.pass, 'b': loop.each, 'c': loop.round, 'd': loop.rounds}),
+            textAlign: TextAlign.center,
+            style: context.type.bodySmall!.copyWith(color: i.teal),
+          )
         else if (fromDevice)
           Row(
             mainAxisSize: MainAxisSize.min,
             children: [
               Icon(Ph.checkCircleFill, size: 16, color: i.teal),
               const SizedBox(width: 6),
-              Flexible(child: Text(t('playingOffline'), style: context.type.bodySmall!.copyWith(color: i.teal))),
+              Flexible(
+                child: Text(t('playingOffline'), style: context.type.bodySmall!.copyWith(color: i.teal)),
+              ),
             ],
           ),
       ],
     );
     final below = Column(mainAxisSize: MainAxisSize.min, children: const [SeekBar(), SizedBox(height: 8), Controls()]);
 
-    return SizedBox(
-      height: size.height,
-      child: SafeArea(
-        child: Column(
-          children: [
-            Padding(
-              padding: const EdgeInsets.symmetric(horizontal: 4),
-              child: Row(
-                children: [
-                  RoundButton(icon: Ph.caretDown, label: t('collapse'), onPressed: close),
-                  const Spacer(),
-                  const SpeedAndSleepButton(),
-                  DownloadButton(track),
-                  FavoriteButton(track),
-                  TrackMenuButton(track, beforeOpen: close),
-                ],
+    final theme = Theme.of(context).brightness;
+    return AnnotatedRegion(
+      value: overlay(theme, bottom: theme),
+      child: SizedBox(
+        height: size.height,
+        child: SafeArea(
+          child: Column(
+            children: [
+              Padding(
+                padding: const EdgeInsets.symmetric(horizontal: 4),
+                child: Row(
+                  children: [
+                    RoundButton(icon: Ph.caretDown, label: t('collapse'), onPressed: close),
+                    const Spacer(),
+                    const SpeedAndSleepButton(),
+                    DownloadButton(track),
+                    FavoriteButton(track),
+                    TrackMenuButton(track, beforeOpen: close),
+                  ],
+                ),
               ),
-            ),
-            Expanded(
-              child: ContentWidth(
-                width: wide ? 900 : 460,
-                padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
-                child: wide
-                    ? Row(
-                        children: [
-                          picture,
-                          const SizedBox(width: 16),
-                          Expanded(
-                            child: Center(
-                              child: SingleChildScrollView(child: Column(children: [names, const SizedBox(height: 8), below])),
+              Expanded(
+                child: ContentWidth(
+                  width: wide ? 900 : 460,
+                  padding: const EdgeInsets.fromLTRB(20, 0, 20, 16),
+                  child: wide
+                      ? Row(
+                          children: [
+                            picture,
+                            const SizedBox(width: 16),
+                            Expanded(
+                              child: Center(
+                                child: SingleChildScrollView(child: Column(children: [names, const SizedBox(height: 8), below])),
+                              ),
                             ),
-                          ),
-                        ],
-                      )
-                    : Column(
-                        children: [
-                          Expanded(
-                            child: Center(
-                              child: SingleChildScrollView(child: Column(children: [picture, const SizedBox(height: 20), names])),
+                          ],
+                        )
+                      : Column(
+                          children: [
+                            Expanded(
+                              child: Center(
+                                child: SingleChildScrollView(child: Column(children: [picture, const SizedBox(height: 20), names])),
+                              ),
                             ),
-                          ),
-                          below,
-                        ],
-                      ),
+                            below,
+                          ],
+                        ),
+                ),
               ),
-            ),
-          ],
+            ],
+          ),
         ),
       ),
     );
@@ -311,7 +355,11 @@ class Controls extends StatelessWidget {
         RoundButton(icon: Ph.skipForwardFill, label: t('next'), size: 26, onPressed: player.next),
         RoundButton(
           icon: repeat == Repeat.surah ? Ph.repeatOnce : Ph.repeat,
-          label: t(switch (repeat) { Repeat.none => 'repeatNone', Repeat.playlist => 'repeatPlaylist', Repeat.surah => 'repeatSurah' }),
+          label: t(switch (repeat) {
+            Repeat.none => 'repeatNone',
+            Repeat.playlist => 'repeatPlaylist',
+            Repeat.surah => 'repeatSurah',
+          }),
           selected: repeat != Repeat.none,
           color: repeat == Repeat.none ? i.muted : i.accent,
           onPressed: player.cycleRepeat,
@@ -365,7 +413,10 @@ class _SpeedAndSleepState extends State<_SpeedAndSleep> {
   Widget build(BuildContext context) {
     final t = context.t, player = context.watch<Player>(), settings = context.watch<Settings>();
     final left = player.sleepAt?.difference(DateTime.now()).inSeconds;
-    Widget title(String s) => Padding(padding: const EdgeInsets.only(bottom: 12), child: Text(s, style: context.type.titleLarge));
+    Widget title(String s) => Padding(
+      padding: const EdgeInsets.only(bottom: 12),
+      child: Text(s, style: context.type.titleLarge),
+    );
     return SingleChildScrollView(
       padding: EdgeInsets.fromLTRB(20, 0, 20, 24 + MediaQuery.paddingOf(context).bottom),
       child: Column(
@@ -376,7 +427,9 @@ class _SpeedAndSleepState extends State<_SpeedAndSleep> {
           Wrap(
             spacing: 8,
             runSpacing: 8,
-            children: [for (final r in speeds) ChoicePill(label: speedLabel(t, r), selected: settings.rate == r, onTap: () => settings.set({'rate': r}))],
+            children: [
+              for (final r in speeds) ChoicePill(label: speedLabel(t, r), selected: settings.rate == r, onTap: () => settings.set({'rate': r})),
+            ],
           ),
           const SizedBox(height: 24),
           title(t('sleepTimer')),
@@ -397,7 +450,11 @@ class _SpeedAndSleepState extends State<_SpeedAndSleep> {
               ChoicePill(label: t('endOfSurah'), selected: player.sleepAtEnd, onTap: () => player.setSleep(null, atEnd: true)),
             ],
           ),
-          if (left != null) Padding(padding: const EdgeInsets.only(top: 14), child: Text(t('stopsIn', {'n': max(1, (left / 60).ceil())}), style: context.type.bodySmall!.copyWith(color: context.inks.muted))),
+          if (left != null)
+            Padding(
+              padding: const EdgeInsets.only(top: 14),
+              child: Text(t('stopsIn', {'n': max(1, (left / 60).ceil())}), style: context.type.bodySmall!.copyWith(color: context.inks.muted)),
+            ),
         ],
       ),
     );

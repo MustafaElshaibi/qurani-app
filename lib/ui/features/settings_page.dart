@@ -15,7 +15,7 @@ import 'player_view.dart' show speedLabel;
 import 'reading.dart' show MeaningPicker, quranStyle;
 import 'surah.dart' show BackArrow;
 
-const appVersion = String.fromEnvironment('APP_VERSION', defaultValue: '1.0.0');
+const appVersion = String.fromEnvironment('APP_VERSION', defaultValue: '1.0.1');
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});

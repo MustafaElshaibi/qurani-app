@@ -122,7 +122,7 @@ ThemeData buildTheme(Brightness brightness) {
       elevation: 0,
       scrolledUnderElevation: 0,
       titleTextStyle: text.titleLarge,
-      systemOverlayStyle: overlay(brightness),
+      systemOverlayStyle: overlay(brightness, bottom: brightness),
     ),
     bottomSheetTheme: BottomSheetThemeData(
       backgroundColor: i.surface,
@@ -172,9 +172,16 @@ ThemeData buildTheme(Brightness brightness) {
   );
 }
 
-SystemUiOverlayStyle overlay(Brightness b) => (b == Brightness.dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark).copyWith(
+/// How the phone's own bars look over the app: clear, with dark or light signs to suit what is
+/// under them. [top] is what the page has behind the status bar, [bottom] behind the buttons or line
+/// at the bottom.
+SystemUiOverlayStyle overlay(Brightness top, {required Brightness bottom}) => (top == Brightness.dark ? SystemUiOverlayStyle.light : SystemUiOverlayStyle.dark).copyWith(
   statusBarColor: Colors.transparent,
+  systemStatusBarContrastEnforced: false,
   systemNavigationBarColor: Colors.transparent,
+  systemNavigationBarDividerColor: Colors.transparent,
+  systemNavigationBarContrastEnforced: false,
+  systemNavigationBarIconBrightness: bottom == Brightness.dark ? Brightness.light : Brightness.dark,
 );
 
 extension InksOf on BuildContext {

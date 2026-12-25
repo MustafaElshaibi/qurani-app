@@ -25,15 +25,24 @@ class Frame extends StatelessWidget {
   final Widget child;
 
   @override
-  Widget build(BuildContext context) => Scaffold(
-    resizeToAvoidBottomInset: false,
-    body: Column(
-      children: [
-        Expanded(child: child),
-        const OfflineStrip(),
-        const MiniPlayer(),
-        _TabBar(location: location),
-      ],
+  Widget build(BuildContext context) => AnnotatedRegion(
+    // What stands under the phone's bottom bar. The bar at the top of each page answers for the top.
+    value: overlay(Theme.of(context).brightness, bottom: Theme.of(context).brightness),
+    child: Scaffold(
+      resizeToAvoidBottomInset: false,
+      // With the phone on its side, the camera and the buttons stand left and right.
+      body: SafeArea(
+        top: false,
+        bottom: false,
+        child: Column(
+          children: [
+            Expanded(child: child),
+            const OfflineStrip(),
+            const MiniPlayer(),
+            _TabBar(location: location),
+          ],
+        ),
+      ),
     ),
   );
 }
@@ -47,7 +56,10 @@ class _TabBar extends StatelessWidget {
     final t = context.t, i = context.inks;
     final under = context.select<Downloads, int>((d) => d.all.where((x) => x.active).length);
     return DecoratedBox(
-      decoration: BoxDecoration(color: i.ground, border: Border(top: BorderSide(color: i.line))),
+      decoration: BoxDecoration(
+        color: i.ground,
+        border: Border(top: BorderSide(color: i.line)),
+      ),
       child: SafeArea(
         top: false,
         child: MediaQuery.withClampedTextScaling(
@@ -112,7 +124,13 @@ class TabPage extends StatelessWidget {
           children: [
             Image.asset('assets/images/logo.png', width: 36, height: 36, excludeFromSemantics: true),
             const SizedBox(width: 10),
-            Flexible(child: FittedBox(fit: BoxFit.scaleDown, alignment: AlignmentDirectional.centerStart, child: Text(t.arabic ? 'قرآني' : 'Qurani', style: context.type.headlineSmall))),
+            Flexible(
+              child: FittedBox(
+                fit: BoxFit.scaleDown,
+                alignment: AlignmentDirectional.centerStart,
+                child: Text(t.arabic ? 'قرآني' : 'Qurani', style: context.type.headlineSmall),
+              ),
+            ),
           ],
         ),
         actions: [

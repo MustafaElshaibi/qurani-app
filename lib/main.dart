@@ -17,9 +17,21 @@ import 'data/store.dart';
 
 Future<void> main() async {
   WidgetsFlutterBinding.ensureInitialized();
+  drawBehindTheBars();
   final services = await openServices();
   runApp(QuraniApp(services: services));
   services.start();
+}
+
+/// The app draws behind the phone's own bars, on every Android version alike, and leaves room for them.
+///
+/// Android keeps this with the window, not with the app. The app's code starts before there is a window (the
+/// recitation service starts it), and goes on when the window is closed and opened again, so it asks each time it
+/// comes to the front.
+AppLifecycleListener drawBehindTheBars() {
+  void ask() => unawaited(SystemChrome.setEnabledSystemUIMode(SystemUiMode.edgeToEdge));
+  ask();
+  return AppLifecycleListener(onResume: ask);
 }
 
 /// Puts the app together from what the phone offers. Nothing here waits for the internet.

@@ -71,4 +71,5 @@ The same stand-in runs as a server for an emulator, and can be told to be slow o
 ## Accounts
 
 Email and password, the same accounts as the website. The links in the sign-up and password mails open
-the website, which finishes there; then sign in to the app.
+the website at https://qurani.elshaibi.com, which finishes there; then sign in to the app. That address stands in
+`lib/config.dart`, and Supabase must list it among its redirect addresses, or it uses its own site address instead.
