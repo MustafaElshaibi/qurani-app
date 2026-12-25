@@ -46,3 +46,9 @@ app.*.map.json
 
 # Widget Preview related
 .widget_preview/
+
+# The key that signs the app for Google Play, wherever someone puts it. Never commit it.
+key.properties
+*.jks
+*.keystore
+*.p12

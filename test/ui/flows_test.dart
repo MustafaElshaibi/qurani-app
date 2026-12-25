@@ -122,6 +122,16 @@ void main() {
     expect(tester.takeException(), null);
   });
 
+  testWidgets('the privacy policy is in Settings and beside sign-up', (tester) async {
+    final rig = await phone(tester);
+    await show(tester, rig, '/account');
+    await tap(tester, find.textContaining('Create account'));
+    expect(find.text('Privacy policy'), findsOneWidget);
+    await show(tester, rig, '/settings');
+    await tester.scrollUntilVisible(find.text('Privacy policy'), 300, scrollable: find.byType(Scrollable).first);
+    expect(find.text('Privacy policy'), findsOneWidget);
+  });
+
   testWidgets('there is no Google sign-in', (tester) async {
     final rig = await phone(tester);
     await show(tester, rig, '/account');

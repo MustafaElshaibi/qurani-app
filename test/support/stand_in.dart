@@ -26,6 +26,9 @@ class StandIn {
   final gone = <String>{}, broken = <String>{}, captive = <String>{};
   int extraReciters = 0;
 
+  /// Reciters without a name of their own, so that the counts are as large as in the real service.
+  bool realCounts = false;
+
   http.Client get client => MockClient((r) async {
     final a = answer(r.method, r.url, r.headers, r.bodyBytes);
     return http.Response.bytes(r.method == 'HEAD' ? const [] : a.body, a.status, headers: {'content-type': a.type, 'content-length': '${a.body.length}'});
@@ -61,15 +64,27 @@ class StandIn {
         ],
       },
     for (var i = 0; i < extraReciters; i++) {'id': 900 + i, 'name': ar ? 'قارئ جديد ${i + 1}' : 'New reciter ${i + 1}', 'letter': ar ? 'ق' : 'N', 'moshaf': [_moshaf(9000 + i, 'Rewayat Hafs A\'n Assem - Murattal', 'new$i', 1, 11)]},
+    // On December 24, 2026: 246 reciters with 28,875 recordings, 219 of them with Al-Mulk.
+    if (realCounts)
+      for (var i = 0; i < 234; i++)
+        {
+          'id': 2000 + i,
+          'name': ar ? 'ي ${i + 1}' : 'Z ${i + 1}',
+          'letter': ar ? 'ي' : 'Z',
+          'moshaf': [
+            _moshaf(20000 + i, 'Murattal', 'more$i', 1, 11, to: i < 207 ? 114 : (i < 209 ? 5 : 4)),
+            if (i < 31) _moshaf(30000 + i, 'Mojawwad', 'again$i', 1, 222),
+          ],
+        },
   ];
 
-  Map<String, dynamic> _moshaf(int id, String name, String code, int rewaya, int type, {int from = 1}) => {
+  Map<String, dynamic> _moshaf(int id, String name, String code, int rewaya, int type, {int from = 1, int to = 114}) => {
     'id': id,
     'name': name,
     'server': '$base/audio/$code/',
-    'surah_total': 115 - from,
+    'surah_total': to + 1 - from,
     'moshaf_type': type,
-    'surah_list': [for (var s = from; s <= 114; s++) s].join(','),
+    'surah_list': [for (var s = from; s <= to; s++) s].join(','),
     'rewaya_id': rewaya,
   };
 
@@ -288,7 +303,7 @@ class StandIn {
     return _json({
       'data': [for (var n = from; n <= to; n++) row(surah, n)],
       'meta': {
-        if (q['translations'] != null) 'translations': [{'id': 1947, 'name_ar': 'صحيح إنترناشونال', 'name_en': 'Saheeh International', 'language': 'en', 'direction': 'ltr', 'source': {'name': 'Tanzil'}}],
+        if (q['translations'] != null) 'translations': [{'id': 1947, 'name_ar': 'صحيح إنترناشونال', 'name_en': 'Saheeh International', 'language': 'en', 'direction': 'ltr', 'source': {'name': 'QuranEnc.com', 'version': '1.1.2'}}],
         if (q['tafsirs'] != null) 'tafsirs': [{'id': 2012, 'name_ar': 'التفسير الميسر', 'name_en': 'Al-Muyassar', 'language': 'ar', 'direction': 'rtl', 'source': {'name': 'King Fahd Complex'}}],
       },
     });

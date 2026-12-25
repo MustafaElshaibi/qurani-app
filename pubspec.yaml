@@ -1,7 +1,7 @@
 name: qurani
 description: "Read and listen to the Qur'an, online and offline."
 publish_to: 'none'
-version: 1.0.2+3
+version: 1.0.3+4
 
 environment:
   sdk: ^3.14.4

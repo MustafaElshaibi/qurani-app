@@ -26,5 +26,8 @@ class AppConfig {
   /// The website, where the link in a password email leads.
   final String site;
 
+  /// What the app and the site do with people's data. Google Play wants it within reach in the app too.
+  String get privacy => '$site/privacy';
+
   bool get accountsEnabled => supabaseUrl.isNotEmpty && supabaseKey.isNotEmpty;
 }

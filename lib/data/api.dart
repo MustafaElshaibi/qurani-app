@@ -148,7 +148,8 @@ class Api {
       rtl: about['direction'] == 'rtl',
       nameAr: '${about['name_ar'] ?? about['name_en'] ?? ''}',
       nameEn: '${about['name_en'] ?? about['name_ar'] ?? ''}',
-      source: '${(about['source'] as Map?)?['name'] ?? 'Quranpedia'}',
+      // QuranEnc.com asks apps to name the version of a translation too.
+      source: switch (about['source']) { final Map<dynamic, dynamic> s => [s['name'], ?s['version']].join(' '), _ => 'Quranpedia' },
     );
   }
 

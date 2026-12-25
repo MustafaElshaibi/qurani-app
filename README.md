@@ -35,11 +35,31 @@ Flutter 3.50 or later.
 
     flutter pub get
     flutter run
-    flutter build apk --release                    # one file for all phones
-    flutter build apk --release --split-per-abi    # smaller files, one for each kind of phone
 
-These builds are signed with Android's debug key, which is fine for trying the app but not for
-Google Play. A store release needs its own signing key, which the owner should make and keep.
+A file for trying the app on phones, signed with Android's debug key:
+
+    flutter build apk --release --android-project-arg=test-build=true
+
+Add `--split-per-abi` for smaller files, one for each kind of phone.
+
+### Signing for Google Play
+
+A store build is signed with the owner's own upload key and stops with a clear message without it. It
+never falls back to the debug key.
+
+1. Make the key once, outside the project, and keep a copy of the file and its passwords somewhere safe:
+
+       keytool -genkeypair -v -keystore ~/keys/qurani-upload.jks -storetype JKS -keyalg RSA -keysize 2048 -validity 10000 -alias upload
+
+2. Copy `android/key.properties.example` to `android/key.properties` and fill it in. Git ignores it.
+3. Raise the number after the `+` in `version:` in `pubspec.yaml`, because Google Play takes each one only
+   once. When the part before it changes, change `appVersion` in `lib/ui/features/settings_page.dart` too.
+4. Build the file to upload, `build/app/outputs/bundle/release/app-release.aab`:
+
+       flutter build appbundle --release
+
+A phone with a test build has to uninstall it before the store version, because the two are signed with
+different keys. Its downloads go with it.
 
 iPhone: the project in `ios/` is set up (background audio, photo access, icons) but has never been
 built, because that needs a Mac with Xcode. There: `flutter build ios`, then choose a team in Xcode.
@@ -47,6 +67,8 @@ built, because that needs a Mac with Xcode. There: `flutter build ios`, then cho
 ## Tests
 
     flutter test
+
+The pictures for Google Play are drawn from the same screens: `STORE_PICTURES=/some/folder flutter test test/store`.
 
 `test/support/stand_in.dart` answers like the real services, with a quiet tone in place of recitations.
 The same stand-in runs as a server for an emulator, and can be told to be slow or to fail:

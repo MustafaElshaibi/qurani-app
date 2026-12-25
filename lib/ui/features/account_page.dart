@@ -4,11 +4,13 @@ import 'package:provider/provider.dart';
 
 import '../../data/account.dart';
 import '../../data/cloud.dart';
+import '../../data/content.dart';
 import '../../data/library.dart';
 import '../core/icons.dart';
 import '../core/strings.dart';
 import '../core/theme.dart';
 import '../core/widgets.dart';
+import 'reciters.dart' show openLink;
 import 'surah.dart' show BackArrow;
 
 bool validEmail(String s) => RegExp(r'^[^\s@]+@[^\s@]+\.[^\s@]+$').hasMatch(s);
@@ -157,6 +159,11 @@ class _SignInState extends State<_SignIn> {
           if (_failure != null) Semantics(liveRegion: true, child: Text(_failure!, style: context.type.bodyMedium!.copyWith(color: i.danger))),
           PillButton(label: t(forgot ? 'resetSend' : registering ? 'register' : 'signIn'), busy: _busy, onPressed: _submit),
           if (_step == _Step.signIn) ...[link(t('forgot'), _Step.forgot), const Divider(), link('${t('noAccount')} ${t('register')}', _Step.register)] else link('${registering ? '${t('haveAccount')} ' : ''}${t('signIn')}', _Step.signIn),
+          if (registering)
+            Align(
+              alignment: AlignmentDirectional.centerStart,
+              child: TextButton(style: TextButton.styleFrom(padding: EdgeInsets.zero), onPressed: () => openLink(context, context.read<Content>().api.config.privacy), child: Text(t('privacy'))),
+            ),
         ],
       ),
     );

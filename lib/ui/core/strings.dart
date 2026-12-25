@@ -87,6 +87,7 @@ const _appStrings = <String, (String, String)>{
   'textKept': ('{n} of 114 surahs can be read offline', '{n} من ١١٤ سورة يمكن قراءتها دون إنترنت'),
   'about': ('About', 'عن التطبيق'),
   'photoCredits': ('Reciter photos come from Wikimedia Commons. Each reciter’s page names the photographer and licence.', 'صور القرّاء من ويكيميديا كومنز، وتذكر صفحة كل قارئ المصوّر والرخصة.'),
+  'privacy': ('Privacy policy', 'سياسة الخصوصية'),
   'licences': ('Software and font licences', 'رخص البرمجيات والخطوط'),
   'version': ('Version {v}', 'الإصدار {v}'),
 

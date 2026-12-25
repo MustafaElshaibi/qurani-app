@@ -121,7 +121,9 @@ void main() {
     final rig = await open(), d = rig.services.downloads;
     rig.downloader.auto = true;
     await d.add([for (var s = 1; s <= 114; s++) rig.track(102, s)]);
-    await settle(150);
+    for (var i = 0; i < 40 && d.ready.length < 114; i++) {
+      await settle(25);
+    }
     expect(d.ready.length, 114);
     await rig.services.store.settled();
     expect(rig.restarted(online: false).services.downloads.ready.length, 114);

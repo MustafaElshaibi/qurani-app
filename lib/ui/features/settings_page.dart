@@ -13,9 +13,10 @@ import '../core/theme.dart';
 import '../core/widgets.dart';
 import 'player_view.dart' show speedLabel;
 import 'reading.dart' show MeaningPicker, quranStyle;
+import 'reciters.dart' show openLink;
 import 'surah.dart' show BackArrow;
 
-const appVersion = String.fromEnvironment('APP_VERSION', defaultValue: '1.0.2');
+const appVersion = String.fromEnvironment('APP_VERSION', defaultValue: '1.0.3');
 
 class SettingsPage extends StatelessWidget {
   const SettingsPage({super.key});
@@ -121,9 +122,13 @@ class SettingsPage extends StatelessWidget {
                 section(t('about'), [
                   Text(t('credits'), style: context.type.bodyMedium),
                   Text(t('photoCredits'), style: context.type.bodyMedium),
-                  Align(
-                    alignment: AlignmentDirectional.centerStart,
-                    child: PillButton(label: t('licences'), look: Look.quiet, onPressed: () => showLicensePage(context: context, applicationName: t.arabic ? 'قرآني' : 'Qurani', applicationVersion: appVersion)),
+                  Wrap(
+                    spacing: 8,
+                    runSpacing: 8,
+                    children: [
+                      PillButton(label: t('privacy'), look: Look.quiet, onPressed: () => openLink(context, content.api.config.privacy)),
+                      PillButton(label: t('licences'), look: Look.quiet, onPressed: () => showLicensePage(context: context, applicationName: t.arabic ? 'قرآني' : 'Qurani', applicationVersion: appVersion)),
+                    ],
                   ),
                   Text(t('version', {'v': appVersion}), style: context.type.bodySmall!.copyWith(color: i.muted)),
                 ]),

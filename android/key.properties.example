@@ -1,0 +1,8 @@
+# Copy this to android/key.properties and fill it in. Git ignores that file and every .jks and
+# .keystore file. Never commit them, and never send them to anyone.
+#
+# The key file is best kept outside the project. Write its whole path, with / on Windows too.
+storeFile=/home/you/keys/qurani-upload.jks
+storePassword=
+keyAlias=upload
+keyPassword=

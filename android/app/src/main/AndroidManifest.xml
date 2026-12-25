@@ -49,6 +49,9 @@
                 <action android:name="android.intent.action.MEDIA_BUTTON"/>
             </intent-filter>
         </receiver>
+        <!-- The download plugin brings this for downloads of the highest priority, which the app never asks for.
+             Left in, it would claim a second kind of foreground service to Google Play. -->
+        <service android:name="com.bbflight.background_downloader.UIDTJobService" tools:node="remove"/>
         <meta-data android:name="flutterEmbedding" android:value="2"/>
     </application>
     <queries>
