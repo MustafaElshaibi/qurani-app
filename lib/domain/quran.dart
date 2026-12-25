@@ -18,6 +18,10 @@ abstract final class Reading {
   static const saheeh = 'tr:1947';
   static const muyassar = 'taf:2012';
   static String forLanguage(bool arabic) => arabic ? none : saheeh;
+
+  /// What to show when an administrator may have hidden [chosen]: the language's usual one, or the Arabic alone.
+  static String offered(String chosen, {required bool arabic, required Set<String> hidden}) =>
+      [chosen, forLanguage(arabic)].firstWhere((r) => !hidden.contains(r), orElse: () => none);
 }
 
 class Surah {

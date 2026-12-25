@@ -172,6 +172,16 @@ class Api {
           ),
         );
 
+  /// The translations an administrator has hidden on the website.
+  Future<List<String>> hiddenTranslations() async => !config.accountsEnabled
+      ? const []
+      : [
+          for (final r in _list(
+            await getJson('${config.supabaseUrl}/rest/v1/translation_settings?select=translation_id&hidden=is.true', headers: {'apikey': config.supabaseKey}),
+          ))
+            'tr:${_n(r['translation_id'])}',
+        ];
+
   ReciterProfile profile(Map<String, dynamic> r) => (
     id: _n(r['reciter_id']),
     photo: r['photo_path'] == null

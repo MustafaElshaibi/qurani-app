@@ -24,6 +24,7 @@ restart, and wait for Wi-Fi unless mobile data is allowed.
 | Reciters, recordings, verse and word times, live streams | [mp3quran.net](https://www.mp3quran.net) | "We allow any visitor or developer to copy any material or use any link" (privacy page) |
 | Text, translations, tafsir, search | [Quranpedia](https://quranpedia.net) | Free for apps; offline copies should be kept up to date, so the app renews each one after 30 days; translations belong to their authors |
 | Reciter photos | The site's own database, from Wikimedia Commons | Author and licence are shown with each photo |
+| Which translations are hidden | The website’s admin page, kept in the site's own database | Asked for whenever the app opens; the last answer counts with no internet |
 | Accounts and saved data | The site's own Supabase project | The database's row rules |
 
 Reciters are read from the server, so a new one appears without a new app. Only Supabase's

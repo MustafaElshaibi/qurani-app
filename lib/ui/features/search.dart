@@ -103,7 +103,7 @@ class _SearchPageState extends State<SearchPage> {
               children: [
                 Text(t('atVerse', {'name': name(h.verse.surah), 'n': h.verse.number}), style: context.type.bodySmall!.copyWith(color: i.teal, fontWeight: FontWeight.w500)),
                 Text(h.verse.text, maxLines: 2, overflow: TextOverflow.ellipsis, textDirection: TextDirection.rtl, locale: const Locale('ar'), style: quranStyle(context, 21)),
-                if (!t.arabic && h.meaning.isNotEmpty) Text(h.meaning, maxLines: 2, overflow: TextOverflow.ellipsis, style: small),
+                if (!t.arabic && h.meaning.isNotEmpty && !content.isHidden(Reading.saheeh)) Text(h.meaning, maxLines: 2, overflow: TextOverflow.ellipsis, style: small),
               ],
             ),
           ),

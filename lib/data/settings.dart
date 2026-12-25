@@ -35,8 +35,10 @@ class Settings extends ChangeNotifier {
   ThemeMode get theme => switch (_data['theme']) { 'light' => ThemeMode.light, 'dark' => ThemeMode.dark, _ => ThemeMode.system };
   double get verseSize => ((_data['verseSize'] as num?) ?? 32).toDouble().clamp(minSize, maxSize).toDouble();
 
+  String? get chosenReading => _data['reading'] as String?;
+
   /// What stands under each verse; it follows the language until someone chooses.
-  String get reading => (_data['reading'] as String?) ?? Reading.forLanguage(isArabic);
+  String get reading => chosenReading ?? Reading.forLanguage(isArabic);
 
   /// "verses" or "pages".
   String get layout => (_data['layout'] as String?) ?? (isArabic ? 'pages' : 'verses');

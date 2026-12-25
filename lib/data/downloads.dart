@@ -191,7 +191,7 @@ class Downloads extends ChangeNotifier {
         final file = _file(d.track);
         if (_isWhole(file, d.size) && await _isSound(file)) {
           _put(d.copyWith(status: DownloadStatus.done, progress: 1, size: file.lengthSync()));
-          unawaited(content.keepFor(d.track, settings.reading).then((_) => _notifySoon()));
+          unawaited(content.keepFor(d.track, content.offered(settings.reading, arabic: settings.isArabic)).then((_) => _notifySoon()));
         } else {
           await _delete(file);
           await _failed(d, DownloadProblem.other);

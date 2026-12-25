@@ -128,6 +128,7 @@ class _ReadingViewState extends State<ReadingView> {
     }
     _looks = looks;
     _layout = settings.layout;
+    context.watch<Content>(); // which translations are on offer can change
     _loadMeanings(settings);
     // The connection is back: ask again for what didn't come.
     if (context.watch<Network>().online) {
@@ -196,12 +197,13 @@ class _ReadingViewState extends State<ReadingView> {
   }
 
   void _loadMeanings(Settings settings) {
-    if (settings.layout != 'verses' || settings.reading == Reading.none || _verses == null) {
+    final reading = _content.offered(settings.reading, arabic: settings.isArabic);
+    if (settings.layout != 'verses' || reading == Reading.none || _verses == null) {
       if (_meaningsFor != null) _meaningsFor = _meanings = null;
       return;
     }
-    if (_meaningsFor == settings.reading) return;
-    final reading = _meaningsFor = settings.reading;
+    if (_meaningsFor == reading) return;
+    _meaningsFor = reading;
     _meanings = null;
     _meaningsFailed = false;
     _content.meanings(widget.surah.id, reading).then(
@@ -362,6 +364,7 @@ class _ReadingViewState extends State<ReadingView> {
               children: [
                 const ReadingToolbar(),
                 if (hint != null) Padding(padding: const EdgeInsets.only(top: 12), child: Text(hint, style: context.type.bodySmall!.copyWith(color: i.muted))),
+                if (_layout == 'verses') const _ChoiceHidden(),
                 if (_meaningsFailed)
                   Row(
                     children: [
@@ -774,6 +777,23 @@ class ReadingToolbar extends StatelessWidget {
   }
 }
 
+/// Says that the chosen translation was hidden since, until another is chosen.
+class _ChoiceHidden extends StatelessWidget {
+  const _ChoiceHidden();
+
+  @override
+  Widget build(BuildContext context) {
+    final t = context.t, settings = context.watch<Settings>(), content = context.watch<Content>();
+    if (settings.chosenReading == null || !content.isHidden(settings.reading)) return const SizedBox.shrink();
+    return Row(
+      children: [
+        Expanded(child: Text(t('choiceHidden'), style: context.type.bodySmall)),
+        TextButton(onPressed: () => settings.set({'reading': content.offered(settings.reading, arabic: settings.isArabic)}), child: Text(t('gotIt'))),
+      ],
+    );
+  }
+}
+
 /// Chooses what stands under each verse. The two usual answers are there before the full list arrives.
 class MeaningPicker extends StatelessWidget {
   const MeaningPicker({super.key, this.showLabel = false});
@@ -787,20 +807,21 @@ class MeaningPicker extends StatelessWidget {
     String of(String ar, String en) => t.arabic ? ar : en;
     final items = <({String reading, String title, String language, String group})>[
       (reading: Reading.muyassar, title: of('التفسير الميسر', 'Al-Tafsir al-Muyassar'), language: 'ar', group: of('العربية', 'Arabic')),
-      (reading: Reading.saheeh, title: of('صحيح إنترناشيونال', 'Saheeh International'), language: 'en', group: 'English'),
+      if (!content.isHidden(Reading.saheeh)) (reading: Reading.saheeh, title: of('صحيح إنترناشيونال', 'Saheeh International'), language: 'en', group: 'English'),
       for (final x in content.translations)
         if (x.reading != Reading.saheeh) (reading: x.reading, title: of(x.nameAr, x.nameEn), language: x.language, group: of(x.languageAr, x.languageEn)),
     ]..sort((a, b) => rank(a.language) != rank(b.language) ? rank(a.language) - rank(b.language) : a.group.compareTo(b.group));
-    final now = items.where((x) => x.reading == settings.reading).firstOrNull;
+    final reading = content.offered(settings.reading, arabic: settings.isArabic);
+    final now = items.where((x) => x.reading == reading).firstOrNull;
     return PickField(
       label: t('underVerse'),
       showLabel: showLabel,
-      value: settings.reading == Reading.none ? t('arabicOnly') : now?.title ?? t('loading'),
+      value: reading == Reading.none ? t('arabicOnly') : now?.title ?? t('loading'),
       onTap: () async {
         final chosen = await pickOne<String>(
           context,
           title: t('underVerse'),
-          selected: settings.reading,
+          selected: reading,
           items: [(value: Reading.none, title: t('arabicOnly'), note: null, group: null), for (final x in items) (value: x.reading, title: x.title, note: null, group: x.group)],
         );
         if (chosen != null) settings.set({'reading': chosen});
@@ -890,8 +911,11 @@ class _VerseSheetState extends State<VerseSheet> {
   void initState() {
     super.initState();
     final settings = context.read<Settings>();
-    final reading = settings.reading == Reading.none ? (settings.isArabic ? Reading.muyassar : Reading.saheeh) : settings.reading;
-    context.read<Content>().meanings(widget.surah.id, reading).then((m) {
+    final content = context.read<Content>();
+    final chosen = content.offered(settings.reading, arabic: settings.isArabic);
+    final reading = chosen == Reading.none ? (settings.isArabic ? Reading.muyassar : Reading.saheeh) : chosen;
+    if (content.isHidden(reading)) return;
+    content.meanings(widget.surah.id, reading).then((m) {
       if (mounted) setState(() => _meanings = m);
     }, onError: (Object _) {});
   }

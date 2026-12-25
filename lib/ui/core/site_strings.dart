@@ -56,6 +56,8 @@ const siteStrings = <String, (String, String)>{
   'copyVerse': ('Copy verse {n}', 'انسخ الآية {n}'),
   'copied': ('Verse copied', 'نُسخت الآية'),
   'notHafs': ('This recitation is in another riwayah. The text shown is Hafs, so it doesn’t follow along.', 'هذه التلاوة برواية أخرى، والنص المعروض برواية حفص، فلا يتتبع التلاوة.'),
+  'choiceHidden': ('The translation you chose is no longer offered here. You can pick another one above.', 'الترجمة التي اخترتها لم تعد متاحة هنا. يمكنك اختيار غيرها من الأعلى.'),
+  'gotIt': ('OK', 'حسنًا'),
   'meaningError': ('The translation didn’t load.', 'لم تُحمَّل الترجمة.'),
   'textSource': ('Qur’an text (Hafs, Uthmani script) from Quranpedia.', 'نص القرآن برواية حفص بالرسم العثماني من موسوعة القرآن الكريم (Quranpedia).'),
   'meaningSource': ('{name}, from {source}.', '{name}، من {source}.'),
@@ -284,4 +286,6 @@ const siteStrings = <String, (String, String)>{
   'deleteFailed': ('The account wasn’t deleted. Check your connection, then try again.', 'لم يُحذف الحساب. تحقق من اتصالك ثم أعد المحاولة.'),
   'dataError': ('This didn’t load. Check your connection, then try again.', 'تعذر التحميل. تحقق من اتصالك ثم أعد المحاولة.'),
   'credits': ('Recitations from mp3quran.net. Qur’an text and translations from Quranpedia.', 'التلاوات من mp3quran.net، ونص القرآن وترجماته من Quranpedia.'),
+  'privacy': ('Privacy policy', 'سياسة الخصوصية'),
+  'updatedOn': ('Updated {date}', 'آخر تحديث: {date}'),
 };

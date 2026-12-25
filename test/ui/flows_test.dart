@@ -159,6 +159,37 @@ void main() {
     expect(tester.takeException(), null);
   });
 
+  testWidgets('a translation hidden on the website leaves the app, and says so to who chose it', (tester) async {
+    final rig = await phone(tester);
+    rig.services.settings.set({'layout': 'verses', 'reading': 'tr:136'});
+    await show(tester, rig, '/surah/112');
+    expect(find.text('Muhammad Hamidullah'), findsOneWidget);
+    expect(find.textContaining('no longer offered'), findsNothing);
+
+    rig.stand.hidden.add(136);
+    await tester.runAsync(rig.services.content.refresh);
+    await rest(tester);
+    expect(find.textContaining('no longer offered'), findsOneWidget);
+    expect(find.text('Muhammad Hamidullah'), findsNothing);
+    expect(find.text('Saheeh International'), findsOneWidget);
+    await picture(tester, 'hidden translation');
+    await tester.tap(find.text('Saheeh International'));
+    await rest(tester);
+    expect(find.text('Muhammad Hamidullah'), findsNothing);
+    await tester.tap(find.text('Saheeh International').last);
+    await rest(tester);
+    expect(find.textContaining('no longer offered'), findsNothing);
+
+    // The usual English one hidden as well: the Arabic stands alone.
+    rig.stand.hidden.add(1947);
+    await tester.runAsync(rig.services.content.refresh);
+    await rest(tester);
+    await tester.tap(find.text('OK'));
+    await rest(tester);
+    expect(find.text('Arabic only'), findsOneWidget);
+    expect(rig.stand.asked.where((x) => x.contains('translations=136')).length, 1);
+  });
+
   testWidgets('one tap changes the language and the direction', (tester) async {
     final rig = await phone(tester);
     await tester.runAsync(() async => rig.services.start());

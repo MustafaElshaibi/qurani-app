@@ -24,6 +24,9 @@ class StandIn {
 
   /// Paths that contain any of these answer 404, 500 or a sign-in page.
   final gone = <String>{}, broken = <String>{}, captive = <String>{};
+
+  /// Translations hidden on the website's admin page.
+  final hidden = <int>{};
   int extraReciters = 0;
 
   /// Reciters without a name of their own, so that the counts are as large as in the real service.
@@ -170,6 +173,7 @@ class StandIn {
         {'reciter_id': 51, 'photo_path': null, 'photo_focus': null, 'photo_author': null, 'photo_license': null, 'photo_license_url': null, 'photo_source': null, 'featured': 2, 'hidden': false},
       ]);
     }
+    if (table == 'translation_settings') return _json([for (final id in hidden) {'translation_id': id}]);
     final email = _who(headers);
     if (email == null) return _json([]);
     final me = users[email]!;

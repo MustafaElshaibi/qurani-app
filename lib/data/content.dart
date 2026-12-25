@@ -28,7 +28,17 @@ class Content extends ChangeNotifier {
   final _surahs = <String, List<Surah>>{};
   final _reciters = <String, List<Reciter>>{};
   Map<int, ReciterProfile> profiles = const {};
-  List<Translation> translations = const [];
+  List<Translation> _translations = const [];
+
+  /// The translations on offer. One an administrator hides leaves the list, also with no connection
+  /// once the app has heard of it, and the person's own choice stays saved in case it returns.
+  List<Translation> get translations => _hidden.isEmpty ? _translations : [for (final x in _translations) if (!_hidden.contains(x.reading)) x];
+  Set<String> _hidden = const {};
+  bool isHidden(String reading) => _hidden.contains(reading);
+
+  /// What stands under each verse for someone who chose [reading].
+  String offered(String reading, {required bool arabic}) => Reading.offered(reading, arabic: arabic, hidden: _hidden);
+
   LoadState state = LoadState.loading;
 
   List<Surah> surahs(String lang) => _surahs[lang] ?? const [];
@@ -49,6 +59,7 @@ class Content extends ChangeNotifier {
     }
     _readProfiles(store.read('content/profiles.json'));
     _readTranslations(store.read('content/translations.json'));
+    if (store.read(_hiddenFile) case final List<dynamic> kept) _hidden = {for (final r in kept) '$r'};
     if (hasLists) state = LoadState.ready;
   }
 
@@ -78,7 +89,7 @@ class Content extends ChangeNotifier {
   }
 
   void _readTranslations(Object? raw) {
-    translations = [
+    _translations = [
       for (final x in _rows(raw))
         (
           reading: 'tr:${x['id']}',
@@ -89,6 +100,17 @@ class Content extends ChangeNotifier {
           languageEn: _first([x['language_name'], x['language_name_native']]),
         ),
     ];
+  }
+
+  static const _hiddenFile = 'content/hidden-translations.json';
+
+  /// Asked for every time, because it is short and a choice made on the website should show soon.
+  Future<void> _refreshHidden() async {
+    final now = await api.hiddenTranslations();
+    if (setEquals(_hidden, now.toSet())) return;
+    _hidden = now.toSet();
+    notifyListeners();
+    await store.write(_hiddenFile, now);
   }
 
   Future<bool>? _refreshing;
@@ -105,6 +127,7 @@ class Content extends ChangeNotifier {
     final extras = Future.wait([
       _list('content/profiles.json', api.reciterProfiles, _readProfiles, force).catchError((_) => false),
       _list('content/translations.json', api.translations, _readTranslations, force).catchError((_) => false),
+      _refreshHidden().catchError((Object _) {}),
     ]);
     var ok = true;
     try {
